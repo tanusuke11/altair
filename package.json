@@ -1,0 +1,54 @@
+{
+  "name": "altair",
+  "displayName": "Altair",
+  "description": "Multi-agent AI coding control tower for VS Code.",
+  "version": "0.0.1",
+  "publisher": "altair",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:altair.open",
+    "onCommand:altair.focusPane1",
+    "onCommand:altair.focusPane2",
+    "onCommand:altair.focusPane3",
+    "onCommand:altair.focusPane4",
+    "onCommand:altair.focusPane5",
+    "onCommand:altair.focusPane6"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "altair.open", "title": "Altair: Open Control Panel" },
+      { "command": "altair.focusPane1", "title": "Altair: Focus Pane 1" },
+      { "command": "altair.focusPane2", "title": "Altair: Focus Pane 2" },
+      { "command": "altair.focusPane3", "title": "Altair: Focus Pane 3" },
+      { "command": "altair.focusPane4", "title": "Altair: Focus Pane 4" },
+      { "command": "altair.focusPane5", "title": "Altair: Focus Pane 5" },
+      { "command": "altair.focusPane6", "title": "Altair: Focus Pane 6" }
+    ],
+    "keybindings": [
+      { "command": "altair.focusPane1", "key": "alt+1", "when": "webviewFocus" },
+      { "command": "altair.focusPane2", "key": "alt+2", "when": "webviewFocus" },
+      { "command": "altair.focusPane3", "key": "alt+3", "when": "webviewFocus" },
+      { "command": "altair.focusPane4", "key": "alt+4", "when": "webviewFocus" },
+      { "command": "altair.focusPane5", "key": "alt+5", "when": "webviewFocus" },
+      { "command": "altair.focusPane6", "key": "alt+6", "when": "webviewFocus" }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "build:webview": "npm --prefix webview-ui run build",
+    "build": "npm run compile && npm run build:webview"
+  },
+  "dependencies": {
+    "node-pty": "^1.1.0-beta35"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@types/vscode": "^1.105.0",
+    "typescript": "^5.7.2"
+  }
+}
